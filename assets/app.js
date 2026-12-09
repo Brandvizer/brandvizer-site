@@ -90,7 +90,7 @@
     m.querySelectorAll('button').forEach(function(b){
       b.addEventListener('click',function(){
         var src=b.querySelector('img').getAttribute('src'); if(main.getAttribute('src')===src) return;
-        m.querySelectorAll('button').forEach(function(x){x.classList.remove('on');}); b.classList.add('on');
+        m.querySelectorAll('button').forEach(function(x){x.classList.remove('on'); x.setAttribute('aria-pressed','false');}); b.classList.add('on'); b.setAttribute('aria-pressed','true');
         main.classList.add('swap'); setTimeout(function(){ main.setAttribute('src',src); main.onload=function(){ main.classList.remove('swap'); }; }, 180);
       });
     });
