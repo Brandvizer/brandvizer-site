@@ -501,9 +501,12 @@
   .car-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
   .car-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .car-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:6px}
-  .car-dots{display:flex;gap:8px;align-items:center}
-  .car-dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .5s var(--ease),background .3s}
-  .car-dots button.on{width:32px;background:var(--pink)}
+  /* Bolletjes: klikvlak 24 x 24 px (WCAG 2.5.8), de stip zelf blijft 10 px */
+  .car-dots{display:flex;gap:0;align-items:center;margin-left:-7px}
+  .car-dots button{display:grid;place-items:center;width:24px;height:24px;border:0;padding:0;background:none;border-radius:999px;cursor:pointer;transition:width .5s var(--ease)}
+  .car-dots button::before{content:"";display:block;width:10px;height:10px;border-radius:999px;background:var(--line);transition:width .5s var(--ease),background .3s}
+  .car-dots button.on{width:46px}
+  .car-dots button.on::before{width:32px;background:var(--pink)}
   /* Opbouw van de actieve tegel, zoals Anchor: label, kop klapt omhoog, tekst, beeld schuift van onder in */
   .car-slide{overflow:hidden}
   .car-slide .wcard-t>*{transition:none}
